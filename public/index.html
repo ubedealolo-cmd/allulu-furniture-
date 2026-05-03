@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALLULU FURNITURE — علولو للمفروشات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" Montserrat />
+  <!-- Tajawal: الخط العربي الرئيسي | Cormorant Garamond: للعناوين الإنجليزية الراقية -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================
+       BRAND IDENTITY
+       Blue:  #194563
+       Sand:  #A3917A
+    ===================== */
+    :root {
+      --blue:        #194563;
+      --blue-deep:   #0f2d42;
+      --blue-mid:    #1e5478;
+      --sand:        #A3917A;
+      --sand-light:  #C4B09A;
+      --sand-pale:   #EDE6DC;
+      --white:       #FFFFFF;
+      --off-white:   #F7F4F0;
+      --grey-line:   #DDD8D0;
+      --text-body:   #2A3A4A;
+      --text-muted:  #7A8A96;
+      --r-sm: 10px;
+      --r-md: 18px;
+      --r-lg: 28px;
+      --r-xl: 40px;
+      --shadow: 0 6px 32px rgba(25,69,99,0.09);
+      --shadow-hover: 0 16px 56px rgba(25,69,99,0.16);
+      --tr: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+.en {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* === LAYOUT === */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* === DIVIDERS === */
+    .sand-bar {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--sand), var(--sand-light));
+      border-radius: 2px;
+    }
+    .sand-bar.center { margin: 0 auto; }
+
+    /* ==================
+       NAVBAR
+    ================== */
+    #navbar {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(15,45,66,0.97);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(163,145,122,0.2);
+      transition: box-shadow var(--tr);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    /* شعار النص في الناف بدل الصورة */
+    .nav-brand {
+      display: flex; flex-direction: column; align-items: flex-start;
+      line-height: 1;
+    }
+    .nav-brand-en {
+      font-family: 'Montserrat', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .nav-brand-ar {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--sand-light);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 400;
+      color: rgba(255,255,255,0.75);
+      transition: color var(--tr);
+    }
+    .nav-links a:hover { color: var(--sand-light); }
+    .nav-wa {
+      background: #25D366;
+      color: #fff !important;
+      font-weight: 700 !important;
+      padding: 9px 20px;
+      border-radius: var(--r-md);
+      transition: transform var(--tr), box-shadow var(--tr) !important;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.35); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: rgba(255,255,255,0.85); border-radius: 2px;
+    }
+
+    /* ==================
+       MOBILE NAV
+    ================== */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 1100;
+      background: var(--blue-deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 28px;
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a {
+      font-size: 1.3rem; font-weight: 500;
+      color: rgba(255,255,255,0.82);
+      transition: color var(--tr);
+    }
+    .mobile-nav a:hover { color: var(--sand-light); }
+    .mobile-nav-close {
+      position: absolute; top: 20px; right: 20px;
+      background: none; border: none;
+      color: #fff; font-size: 1.5rem;
+    }
+
+    /* ==================
+       HERO
+    ================== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--blue-deep) 0%, var(--blue) 58%, #1d5a80 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 68px;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 50%, rgba(163,145,122,0.08) 0%, transparent 52%),
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,0.025) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(163,145,122,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(163,145,122,0.045) 1px, transparent 1px);
+      background-size: 68px 68px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 580px;
+      animation: riseIn 1.1s ease both;
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* اسم الشركة في الهيرو — نص فقط بدون شعار */
+    .hero-brand-block {
+      margin-bottom: 28px;
+    }
+    .hero-brand-en {
+      font-family: 'Montserrat', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 300;
+      letter-spacing: 6px;
+      color: var(--white);
+      text-transform: uppercase;
+      line-height: 1;
+      display: block;
+    }
+    .hero-brand-divider {
+      width: 64px; height: 1px;
+      background: linear-gradient(90deg, var(--sand), transparent);
+      margin: 14px 0;
+    }
+    .hero-brand-ar {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--sand-light);
+      letter-spacing: 2px;
+      display: block;
+    }
+
+    /* العنوان الرئيسي — الجملة المفتاحية */
+    .hero-headline {
+      font-family: 'Montserrat', serif;
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.52);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sand), var(--sand-light));
+      color: var(--blue-deep);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 32px;
+      border-radius: var(--r-md);
+      border: none;
+      transition: transform var(--tr), box-shadow var(--tr);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(163,145,122,0.42); }
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.82);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--r-md);
+      transition: all var(--tr);
+    }
+    .btn-ghost:hover { border-color: var(--sand-light); background: rgba(163,145,122,0.09); }
+
+    /* Decorative rings — right side */
+    .hero-ring-wrap {
+      position: absolute;
+      left: 5%; top: 46%; transform: translateY(-50%);
+      width: 380px; height: 380px;
+      pointer-events: none;
+    }
+    .ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(163,145,122,0.12);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .ring-1 { width: 380px; height: 380px; animation: spin 42s linear infinite; }
+    .ring-2 { width: 270px; height: 270px; border-color: rgba(163,145,122,0.06); animation: spin 28s linear infinite reverse; }
+    .ring-dot {
+      position: absolute; top: 8px; left: 50%;
+      transform: translateX(-50%);
+      width: 6px; height: 6px;
+      background: var(--sand); border-radius: 50%;
+    }
+    @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+    .hero-scroll {
+      position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.28); font-size: 0.7rem;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+    .scroll-caret {
+      width: 16px; height: 16px;
+      border-left: 1px solid rgba(163,145,122,0.4);
+      border-bottom: 1px solid rgba(163,145,122,0.4);
+      transform: rotate(-45deg);
+    }
+.hero-logo-side {
+  position: absolute;
+  right: 10%;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-logo-side img {
+  width: clamp(120px, 18vw, 500px); /* يتغير تلقائي حسب الشاشة */
+  opacity: 1;
+  filter: brightness(0) invert(1);
+}
+
+/* 📱 تحسين التموضع حسب حجم الشاشة */
+@media (max-width: 1024px) {
+  .hero-logo-side {
+    right: 3%;
+    top: 55%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-logo-side {
+    right: 50%;
+    top: 72%;
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-logo-side {
+    top: 75%;
+  }
+
+  .hero-logo-side img {
+    opacity: 0.7;
+  }
+}
+
+    /* ==================
+       STATS
+    ================== */
+    #stats { background: var(--blue); padding: 40px 0; }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .stat-cell {
+      text-align: center; padding: 16px;
+      border-left: 1px solid rgba(163,145,122,0.14);
+    }
+    .stat-cell:last-child { border-right: 1px solid rgba(163,145,122,0.14); }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 600;
+      color: var(--sand-light);
+    }
+    .stat-lbl { font-size: 0.84rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+    /* ==================
+       ABOUT
+    ================== */
+    #about { padding: 96px 0; background: var(--off-white); }
+    .about-center {
+      max-width: 720px; margin: 0 auto; text-align: center;
+    }
+    .sec-eyebrow {
+      font-family: 'Montserrat', serif;
+      font-size: 4rem; font-weight: 400;
+      
+      color: var(--sand); letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .sec-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700; color: var(--blue);
+      line-height: 1.3; margin-bottom: 16px;
+    }
+    .about-center p {
+      font-size: 1.25rem; line-height: 2;
+      color: var(--text-body); margin-bottom: 14px;
+    }
+    .material-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; justify-content: center; }
+    .chip {
+      background: var(--white);
+      border: 1px solid var(--grey-line);
+      color: var(--blue);
+      font-size: 0.85rem; font-weight: 500;
+      padding: 7px 16px;
+      border-radius: var(--r-md);
+    }
+
+    /* ==================
+       CATEGORIES
+    ================== */
+    #categories { padding: 72px 0; background: var(--blue-deep); }
+    .cats-header { text-align: center; margin-bottom: 44px; }
+    .cats-header .sec-eyebrow { color: var(--sand-light); }
+    .cats-header .sec-title { color: var(--white); }
+    .cats-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+    }
+    .cat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(163,145,122,0.14);
+      border-radius: var(--r-lg);
+      padding: 36px 32px;
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+      cursor: pointer;
+    }
+    .cat-card:hover {
+      background: rgba(163,145,122,0.08);
+      border-color: rgba(163,145,122,0.32);
+      transform: translateY(-4px);
+    }
+    .cat-icon { font-size: 2rem; margin-bottom: 14px; }
+    .cat-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white); margin-bottom: 9px;
+    }
+    .cat-desc { font-size: 0.87rem; color: rgba(255,255,255,0.46); line-height: 1.75; }
+
+    /* ==================
+       PRODUCTS
+    ================== */
+    #products { padding: 96px 0; background: var(--white); }
+    .prod-header { text-align: center; margin-bottom: 48px; }
+    .prod-header .sand-bar { margin: 12px auto; }
+    .filter-row {
+      display: flex; justify-content: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .filter-btn {
+      background: var(--off-white);
+      color: var(--text-body);
+      border: 1px solid var(--grey-line);
+      padding: 9px 22px;
+      border-radius: var(--r-md);
+      font-size: 0.87rem; font-weight: 500;
+      transition: all var(--tr);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--blue); color: var(--white); border-color: var(--blue);
+    }
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .prod-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .prod-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .prod-img-wrap {
+      aspect-ratio: 4/3; overflow: hidden;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+      position: relative;
+    }
+    .prod-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .prod-card:hover .prod-img-wrap img { transform: scale(1.05); }
+    .prod-cat-tag {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(10,30,45,0.82);
+      color: var(--sand-light);
+      font-size: 0.74rem; font-weight: 500;
+      padding: 4px 12px; border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+    .prod-no-img {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.22); gap: 10px;
+    }
+    .prod-body { padding: 22px 24px 26px; }
+    .prod-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--blue); margin-bottom: 8px;
+    }
+    .prod-desc {
+      font-size: 0.87rem; color: var(--text-muted);
+      line-height: 1.7; margin-bottom: 18px;
+    }
+    .prod-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .prod-price {
+      font-family: 'Montserrat', serif;
+      font-size: 1.5rem; font-weight: 600; color: var(--blue);
+    }
+    .prod-price small {
+      font-size: 0.78rem; color: var(--text-muted);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 400; margin-left: 3px;
+    }
+    .prod-price.ask {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem; color: var(--text-muted); font-weight: 400;
+    }
+    .btn-ask {
+      background: var(--blue);
+      color: #fff; border: none;
+      padding: 9px 18px;
+      border-radius: var(--r-md);
+      font-size: 0.83rem; font-weight: 600;
+      font-family: 'Tajawal', sans-serif;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background var(--tr), transform var(--tr);
+    }
+    .btn-ask:hover { background: var(--blue-mid); transform: scale(1.04); }
+    .prod-empty {
+      grid-column: 1/-1; text-align: center;
+      padding: 68px 20px; color: var(--text-muted);
+    }
+    .prod-empty .ico { font-size: 2.8rem; margin-bottom: 14px; }
+
+    /* ==================
+       MATERIALS
+    ================== */
+    #materials { padding: 84px 0; background: var(--off-white); }
+    .mat-header { text-align: center; margin-bottom: 48px; }
+    .mat-header .sand-bar { margin: 12px auto; }
+    .mat-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+    .mat-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 32px 24px; text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .mat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .mat-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .mat-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--blue); margin-bottom: 9px;
+    }
+    .mat-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; }
+
+    /* ==================
+       CONTACT CTA — زرّين فقط
+    ================== */
+    #contact-cta {
+      padding: 84px 0;
+      background: linear-gradient(155deg, var(--blue-deep), var(--blue));
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #contact-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(163,145,122,0.06), transparent 65%);
+    }
+    .cta-inner { position: relative; z-index: 2; }
+    .cta-title {
+      font-family: 'Montserrat', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400; 
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .cta-sub {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem; color: rgba(255,255,255,0.48);
+      margin-bottom: 36px;
+    }
+    .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    /* زر واتساب */
+    .btn-wa {
+      background: #25D366; color: #fff; border: none;
+      padding: 15px 40px; border-radius: var(--r-md);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: transform var(--tr), box-shadow var(--tr);
+      text-decoration: none;
+    }
+    .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,0.35); }
+    /* زر البريد */
+    .btn-email {
+      background: transparent; color: rgba(255,255,255,0.82);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 14px 32px; border-radius: var(--r-md);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem; font-weight: 400;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all var(--tr); text-decoration: none;
+    }
+    .btn-email:hover { border-color: var(--sand-light); background: rgba(163,145,122,0.09); }
+
+    /* ==================
+       FOOTER — الشعار نص وليس صورة
+    ================== */
+    #footer { background: #070f18; padding: 52px 0 28px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 52px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 28px;
+    }
+    /* اسم الشركة في الفوتر — نص راقٍ */
+    .footer-brand-block { margin-bottom: 14px; }
+    .footer-brand-en {
+      font-family: 'Montserrat', serif;
+      font-size: 1.5rem; font-weight: 300;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-transform: uppercase;
+      display: block;
+    }
+    .footer-brand-divider {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, var(--sand), transparent);
+      margin: 8px 0;
+    }
+    .footer-brand-ar {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.78rem; font-weight: 300;
+      color: var(--sand-light); letter-spacing: 1px;
+      display: block;
+    }
+    .footer-about {
+      font-size: 0.85rem; line-height: 1.9;
+      color: rgba(255,255,255,0.38); max-width: 300px;
+    }
+    .footer-h { font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 18px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.83rem; color: rgba(255,255,255,0.38); transition: color var(--tr); }
+    .footer-links a:hover { color: var(--sand-light); }
+    .f-contact-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.83rem; margin-bottom: 10px;
+      color: rgba(255,255,255,0.38);
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .f-copy { font-size: 0.76rem; color: rgba(255,255,255,0.24); }
+    .f-admin-btn {
+      font-size: 0.76rem; color: rgba(255,255,255,0.15);
+      background: none; border: none;
+      transition: color var(--tr); cursor: pointer;
+    }
+    .f-admin-btn:hover { color: var(--sand-light); }
+
+    /* ==================
+       FLOATING WA
+    ================== */
+    #float-wa {
+      position: fixed; bottom: 28px; left: 28px;
+      background: #25D366;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(37,211,102,0.38);
+      z-index: 999;
+      transition: transform var(--tr), box-shadow var(--tr);
+      text-decoration: none;
+    }
+    #float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(37,211,102,0.5); }
+    .wa-pulse {
+      position: absolute; width: 100%; height: 100%;
+      border-radius: 50%; background: #25D366;
+      animation: waP 2.5s ease-in-out infinite;
+    }
+    @keyframes waP { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.45);opacity:0} }
+
+    /* ==================
+       LOGIN MODAL
+    ================== */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(7,15,24,0.82);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--r-xl);
+      padding: 44px;
+      max-width: 440px; width: 100%;
+      box-shadow: 0 28px 70px rgba(25,69,99,0.28);
+      animation: popIn .3s ease;
+      position: relative;
+    }
+    @keyframes popIn { from{opacity:0;transform:scale(.93) translateY(18px)} to{opacity:1;transform:none} }
+    .modal-close {
+      position: absolute; top: 18px; left: 18px;
+      background: var(--off-white); border: none;
+      width: 32px; height: 32px; border-radius: 50%;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--tr);
+    }
+    .modal-close:hover { background: var(--grey-line); }
+    .modal-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--blue); margin-bottom: 6px;
+    }
+    .modal-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 26px; }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--blue); margin-bottom: 7px; }
+    .fg input {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--grey-line);
+      border-radius: var(--r-md);
+      font-size: 0.92rem; font-family: 'Tajawal', sans-serif;
+      color: var(--text-body); outline: none; text-align: right;
+      transition: border-color var(--tr), box-shadow var(--tr);
+    }
+    .fg input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(25,69,99,0.1); }
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+      color: #fff; border: none;
+      padding: 13px; border-radius: var(--r-md);
+      font-size: 0.96rem; font-weight: 700;
+      font-family: 'Tajawal', sans-serif;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(25,69,99,0.3); }
+    .login-err {
+      background: #FEE2E2; color: #991B1B;
+      padding: 9px 14px; border-radius: var(--r-sm);
+      font-size: 0.84rem; margin-top: 10px; display: none;
+    }
+
+    /* ==================
+       ADMIN PANEL
+    ================== */
+    #admin-view { min-height: 100vh; background: var(--off-white); }
+    #admin-nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(15,45,66,0.97);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(163,145,122,0.2);
+    }
+    .admin-hdr { background: var(--blue); padding: 36px 0; }
+    .admin-hdr-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .admin-title { font-size: 1.7rem; font-weight: 700; color: #fff; }
+    .admin-title span { color: var(--sand-light); }
+    .btn-back {
+      background: rgba(255,255,255,0.1);
+      color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 9px 20px; border-radius: var(--r-md);
+      font-size: 0.88rem; font-family: 'Tajawal', sans-serif;
+      transition: background var(--tr);
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.18); }
+    .admin-body { padding: 44px 0 72px; }
+    .admin-cols {
+      display: grid; grid-template-columns: 1fr 1.9fr;
+      gap: 36px; align-items: start;
+    }
+    .admin-card {
+      background: var(--white);
+      border-radius: var(--r-lg); padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .admin-card-title {
+      font-size: 1.25rem; font-weight: 700; color: var(--blue);
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--grey-line);
+    }
+    .form-col .fg textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--grey-line); border-radius: var(--r-md);
+      font-size: 0.92rem; font-family: 'Tajawal', sans-serif;
+      color: var(--text-body); outline: none; text-align: right;
+      resize: vertical; min-height: 84px;
+      transition: border-color var(--tr);
+    }
+    .form-col .fg textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(25,69,99,0.1); }
+    .form-col .fg select {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--grey-line); border-radius: var(--r-md);
+      font-size: 0.92rem; font-family: 'Tajawal', sans-serif;
+      color: var(--text-body); outline: none;
+      background: var(--white); direction: rtl;
+    }
+    .form-col .fg input {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--grey-line); border-radius: var(--r-md);
+      font-size: 0.92rem; font-family: 'Tajawal', sans-serif;
+      color: var(--text-body); outline: none; text-align: right;
+      transition: border-color var(--tr), box-shadow var(--tr);
+    }
+    .form-col .fg input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(25,69,99,0.1); }
+    .upload-z {
+      border: 2px dashed var(--grey-line); border-radius: var(--r-md);
+      padding: 26px; text-align: center; cursor: pointer;
+      transition: border-color var(--tr), background var(--tr);
+    }
+    .upload-z:hover { border-color: var(--blue); background: rgba(25,69,99,0.02); }
+    .upload-z input[type="file"] { display: none; }
+    .upload-z .uico { font-size: 2rem; margin-bottom: 7px; opacity: .45; }
+    .upload-z .utxt { font-size: 0.83rem; color: var(--text-muted); }
+    .upload-prev { margin-top: 14px; display: none; border-radius: var(--r-md); overflow: hidden; }
+    .upload-prev img { width: 100%; max-height: 180px; object-fit: cover; border-radius: var(--r-md); }
+    .btn-add {
+      width: 100%;
+      background: linear-gradient(135deg, var(--sand), var(--sand-light));
+      color: var(--blue-deep);
+      border: none; padding: 13px;
+      border-radius: var(--r-md);
+      font-size: 0.96rem; font-weight: 700;
+      font-family: 'Tajawal', sans-serif; margin-top: 6px;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .btn-add:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(163,145,122,0.4); }
+    .admin-sticky { position: sticky; top: 84px; }
+    .admin-prod-row {
+      display: grid; grid-template-columns: 76px 1fr auto;
+      gap: 16px; align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--grey-line);
+    }
+    .admin-prod-row:last-child { border-bottom: none; }
+    .admin-thumb {
+      width: 76px; height: 60px; border-radius: var(--r-sm);
+      overflow: hidden; background: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: rgba(255,255,255,0.25);
+    }
+    .admin-thumb img { width:100%; height:100%; object-fit:cover; }
+    .admin-info strong { display: block; color: var(--blue); font-size: 0.95rem; margin-bottom: 3px; }
+    .admin-info span { font-size: 0.81rem; color: var(--text-muted); }
+    .btn-del {
+      background: #FEE2E2; color: #991B1B; border: none;
+      padding: 7px 13px; border-radius: var(--r-sm);
+      font-size: 0.79rem; font-family: 'Tajawal', sans-serif;
+      transition: background var(--tr);
+    }
+    .btn-del:hover { background: #FECACA; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--blue-deep); color: #fff;
+      padding: 12px 22px; border-radius: var(--r-md);
+      font-size: 0.87rem; box-shadow: var(--shadow-hover);
+      z-index: 3000;
+      transform: translateY(80px); opacity: 0;
+      transition: all .4s ease;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast.ok  { border-right: 3px solid #22C55E; }
+    #toast.err { border-right: 3px solid #EF4444; }
+
+    /* ==================
+       RESPONSIVE
+    ================== */
+    @media(max-width:1024px){
+      .hero-ring-wrap { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid>:first-child { grid-column: 1/-1; }
+      .admin-cols { grid-template-columns: 1fr; }
+    }
+    @media(max-width:768px){
+      .container { padding: 0 18px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .cats-grid, .mat-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-ghost { justify-content: center; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .modal { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ CUSTOMER VIEW ============ -->
+<div id="customer-view" class="view active">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="container">
+     <div class="nav-inner">
+        <!-- اسم الشركة بالنص في شريط التنقل -->
+        <a href="#hero" class="nav-brand" aria-label="ALLULU FURNITURE">
+          <span class="nav-brand-en">ALLULU FURNITURE</span>
+          <span class="nav-brand-ar">علولو للمفروشات</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#products">المنتجات</a></li>
+          <li><a href="#about">عن الشركة</a></li>
+          <li><a href="#materials">المواد</a></li>
+          <li>
+            <a href="https://wa.me/963932472293" target="_blank" class="nav-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              واتساب
+            </a>
+          </li>
+        </ul>
+        <button class="hamburger" id="hamburger-btn" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav-close" id="mobile-close">✕</button>
+    <a href="#products" onclick="closeMob()">المنتجات</a>
+    <a href="#about" onclick="closeMob()">عن الشركة</a>
+    <a href="#materials" onclick="closeMob()">المواد</a>
+    <a href="#contact-cta" onclick="closeMob()">تواصل</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-ring-wrap">
+      <div class="ring ring-1"><div class="ring-dot"></div></div>
+      <div class="ring ring-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <!-- اسم الشركة — نص راقٍ بدلاً من الشعار في الهيرو -->
+        <div class="hero-brand-block">
+          <span class="hero-brand-en">ALLULU FURNITURE</span>
+          <div class="hero-brand-divider"></div>
+          <span class="hero-brand-ar">علولو للمفروشات — إدلب، سوريا</span>
+        </div>
+        <!-- الجملة المفتاحية بخط Cormorant Garamond الراقي -->
+        
+        <p class="hero-sub">طاولات ضيافة وقهوة حسب الطلب</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            المنتجات
+          </button>
+         
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>للأسفل</span><div class="scroll-caret"></div></div>
+    <div class="hero-logo-side">
+  <img src="images/logo.png" alt="ALLULU Logo">
+</div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-cell"><div class="stat-num">+500</div><div class="stat-lbl">قطعة منجزة</div></div>
+        <div class="stat-cell"><div class="stat-num">100%</div><div class="stat-lbl">تصنيع يدوي</div></div>
+        <div class="stat-cell"><div class="stat-num">+10</div><div class="stat-lbl">سنوات خبرة</div></div>
+        <div class="stat-cell"><div class="stat-num">2</div><div class="stat-lbl">مجموعات رئيسية</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-center">
+        <p class="sec-eyebrow">من نحن</p>
+        <h2 class="sec-title">تصميم هادئ وتنفيذ متقن</h2>
+        <div class="sand-bar center" style="margin-bottom:22px;"></div>
+        <p>في <strong>ALLULU FURNITURE</strong> نصنع طاولات ضيافة وقهوة من الحديد المطاوع، بتفاصيل نظيفة وأسطح من الزجاج أو الخشب .</p>
+        <p>نركز على قطعة قوية، جميلة، وسهلة الانسجام مع ديكور البيت أو المجلس.</p>
+        <div class="material-chips">
+          <span class="chip">🔩 حديد مطاوع</span>
+          <span class="chip">🪟 زجاج</span>
+          <span class="chip">🌳 خشب </span>
+          <span class="chip">✋ تصنيع يدوي</span>
+          <span class="chip">📍 إدلب، سوريا</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <div class="container">
+      <div class="cats-header">
+        <p class="sec-eyebrow">تخصصاتنا</p>
+        <h2 class="sec-title">مجموعاتنا</h2>
+        <div class="sand-bar center" style="margin-top:12px;"></div>
+      </div>
+      <div class="cats-grid">
+        <div class="cat-card" onclick="filterCat('hospitality')">
+          <div class="cat-icon">🍽️</div>
+          <div class="cat-name">طاولات الضيافة</div>
+          <p class="cat-desc">للمجالس والاستقبال، بهيكل حديدي وأسطح مختارة.</p>
+        </div>
+        <div class="cat-card" onclick="filterCat('coffee')">
+          <div class="cat-icon">☕</div>
+          <div class="cat-name">طاولات القهوة</div>
+          <p class="cat-desc">قطع عملية للمساحات اليومية بتفاصيل أنيقة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <div class="prod-header">
+        <p class="sec-eyebrow">معرض المنتجات</p>
+        <h2 class="sec-title">منتجاتنا</h2>
+        <div class="sand-bar center"></div>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterProd('all',this)">الكل</button>
+        <button class="filter-btn" onclick="filterProd('hospitality',this)">طاولات الضيافة</button>
+        <button class="filter-btn" onclick="filterProd('coffee',this)">طاولات القهوة</button>
+        <button class="filter-btn" onclick="filterProd('glass',this)">زجاج</button>
+        <button class="filter-btn" onclick="filterProd('wood',this)">خشب</button>
+      </div>
+      <div class="prod-grid" id="prod-grid">
+        <div class="prod-empty">
+          <div class="ico">🛋️</div>
+          <p style="color:var(--blue);font-weight:700;font-size:1rem;margin-bottom:6px;">لم تُضف منتجات بعد</p>
+          <p style="font-size:0.87rem;">سيظهر المنتجات هنا بعد إضافتها من لوحة التحكم</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section id="materials">
+    <div class="container">
+      <div class="mat-header">
+        <p class="sec-eyebrow">مواد التصنيع</p>
+        <h2 class="sec-title">مواد مختارة</h2>
+        <div class="sand-bar center"></div>
+      </div>
+      <div class="mat-grid">
+        <div class="mat-card">
+          <div class="mat-icon">⚙️</div>
+          <div class="mat-name">الحديد المطاوع</div>
+          <p class="mat-desc">حديد متين قابل للتشكيل بتفاصيل دقيقة.</p>
+        </div>
+        <div class="mat-card">
+          <div class="mat-icon">🔷</div>
+          <div class="mat-name">الزجاج</div>
+          <p class="mat-desc">سطح شفاف وعملي للاستخدام اليومي.</p>
+        </div>
+        <div class="mat-card">
+          <div class="mat-icon">🌿</div>
+          <div class="mat-name">الخشب </div>
+          <p class="mat-desc">لمسة دافئة توازن قوة الهيكل المعدني.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA — زرّان فقط -->
+  <section id="contact-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <p class="sec-eyebrow" style="color:var(--sand-light);">تواصل معنا</p>
+        <h2 class="cta-title">اطلب تصميمك الآن</h2>
+        <p class="cta-sub">نرد عليك عبر واتساب مباشرة</p>
+        <div class="cta-btns">
+          <a href="https://wa.me/963932472293" target="_blank" class="btn-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            تواصل عبر واتساب
+          </a>
+          <a href="mailto:allulufurnitur@gmail.com" class="btn-email">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
+            راسلنا بالبريد
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER — اسم نصي لا صورة -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-block">
+            <span class="footer-brand-en">ALLULU FURNITURE</span>
+            <div class="footer-brand-divider"></div>
+            <span class="footer-brand-ar">علولو للمفروشات</span>
+          </div>
+          <p class="footer-about">أثاث حديدي من إدلب، بطاولات ضيافة وقهوة مصنوعة بعناية.</p>
+        </div>
+        <div>
+          <div class="footer-h">روابط سريعة</div>
+          <ul class="footer-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#products">منتجاتنا</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#categories">مجموعاتنا</a></li>
+            <li><a href="#materials">موادنا</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-h">تواصل معنا</div>
+          <div class="f-contact-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81"/></svg>
+            ‎+963 932 472 293
+          </div>
+          <div class="f-contact-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
+            allulufurnitur@gmail.com
+          </div>
+          <div class="f-contact-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            إدلب، سوريا
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="f-copy">© 2025 ALLULU FURNITURE — جميع الحقوق محفوظة</p>
+        <button class="f-admin-btn" onclick="openLogin()">دخول المدير</button>
+      </div>
+    </div>
+  </footer>
+
+ 
+</div><!-- /customer-view -->
+
+<!-- ============ ADMIN VIEW ============ -->
+<div id="admin-view" class="view">
+  <nav id="admin-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <span class="nav-brand">
+          <span class="nav-brand-en">ALLULU FURNITURE</span>
+          <span class="nav-brand-ar">علولو للمفروشات</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+  <div style="padding-top:68px;">
+    <div class="admin-hdr">
+      <div class="container">
+        <div class="admin-hdr-inner">
+          <h1 class="admin-title">لوحة التحكم — <span>إدارة المنتجات</span></h1>
+          <button class="btn-back" onclick="backToFront()">← العودة للموقع</button>
+        </div>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="container">
+        <div class="admin-cols">
+          <!-- ADD FORM -->
+          <div class="admin-card admin-sticky form-col">
+            <h2 class="admin-card-title">إضافة منتج جديد</h2>
+            <div class="fg"><label>اسم المنتج *</label><input type="text" id="pname" placeholder="مثال: طاولة ضيافة ملكية" /></div>
+            <div class="fg"><label>الفئة *</label><select id="pcat"><option value="hospitality">طاولة ضيافة</option><option value="coffee">طاولة قهوة</option></select></div>
+            <div class="fg"><label>السطح</label><select id="psurf"><option value="glass">زجاج</option><option value="wood">خشب </option><option value="both">زجاج وخشب</option></select></div>
+            <div class="fg"><label>وصف المنتج *</label><textarea id="pdesc" placeholder="وصف مختصر للمنتج..."></textarea></div>
+            <div class="fg"><label>السعر (اختياري)</label><input type="text" id="pprice" placeholder="مثال: 250$ أو اتصل للاستفسار" /></div>
+            <div class="fg">
+              <label>صورة المنتج</label>
+              <div class="upload-z" id="upload-z" onclick="document.getElementById('pimg').click()">
+                <input type="file" id="pimg" accept="image/*" onchange="previewImg(this)" />
+                <div class="uico">📸</div>
+                <div class="utxt">انقر لاختيار صورة<br/><small>PNG أو JPG</small></div>
+              </div>
+              <div class="upload-prev" id="upload-prev"><img id="prev-img" src="" alt="معاينة" /></div>
+            </div>
+            <button class="btn-add" onclick="addProd()">✓ إضافة المنتج</button>
+          </div>
+          <!-- LIST -->
+          <div class="admin-card">
+            <h2 class="admin-card-title">المنتجات الحالية (<span id="prod-count">0</span>)</h2>
+            <div id="admin-list">
+              <div style="text-align:center;padding:50px 0;color:var(--text-muted);">
+                <div style="font-size:2.2rem;margin-bottom:10px;">📦</div>
+                <p>لا توجد منتجات بعد</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /admin-view -->
+
+<!-- LOGIN MODAL -->
+<div class="overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <h2 class="modal-title">دخول المدير</h2>
+    <p class="modal-sub">أدخل بيانات الدخول للوصول إلى لوحة التحكم</p>
+    <div class="fg"><label>اسم المستخدم</label><input type="text" id="lu" placeholder="admin" /></div>
+    <div class="fg"><label>كلمة المرور</label><input type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" /></div>
+    <div class="login-err" id="lerr">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+    <button class="btn-login" onclick="doLogin()">تسجيل الدخول</button>
+    
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // =====================
+  // CONFIG — يعدّلها المبرمج
+  // =====================
+  const ADMIN_CFG = {
+    user: 'UBEDE1512',
+    pass: '15125419632422',
+    wa: '963932472293',
+    email: 'allulufurnitur@gmail.com'
+  };
+
+  let products = JSON.parse(localStorage.getItem('allulu_prods') || '[]');
+  let curFilter = 'all';
+
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+  function backToFront() { showView('customer-view'); renderProds(); }
+
+  window.addEventListener('scroll', () => {
+    const nb = document.getElementById('navbar');
+    if (nb) nb.style.boxShadow = window.scrollY > 40 ? '0 4px 20px rgba(15,45,66,0.35)' : '';
+  });
+
+  document.getElementById('hamburger-btn').addEventListener('click', () => document.getElementById('mobile-nav').classList.add('open'));
+  document.getElementById('mobile-close').addEventListener('click', closeMob);
+  function closeMob() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+  function filterCat(cat) {
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => {
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      const map = {hospitality:1,coffee:2,glass:3,wood:4};
+      if (map[cat]) btns[map[cat]].classList.add('active');
+      curFilter = cat; renderProds();
+    }, 650);
+  }
+
+  function filterProd(f, btn) {
+    curFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderProds();
+  }
+
+  function renderProds() {
+    const g = document.getElementById('prod-grid');
+    let list = products;
+    if (curFilter !== 'all') list = products.filter(p => p.cat === curFilter || p.surf === curFilter);
+    if (!list.length) {
+      g.innerHTML = '<div class="prod-empty"><div class="ico">🛋️</div><p style="color:var(--blue);font-weight:700;font-size:1rem;margin-bottom:6px;">لا توجد منتجات</p><p style="font-size:0.87rem;">سيتم عرض المنتجات هنا فور إضافتها</p></div>';
+      return;
+    }
+    const catLbl = {hospitality:'ضيافة', coffee:'قهوة'};
+    g.innerHTML = list.map((p,i) => `
+      <div class="prod-card" style="animation:fadeUp .5s ease ${i*.08}s both">
+        <div class="prod-img-wrap">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onclick="openImgModal(this.src)"/>` : '<div class="prod-no-img"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="0.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span style="font-size:.74rem">لا توجد صورة</span></div>'}
+          <div class="prod-cat-tag">${catLbl[p.cat]||p.cat}</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-desc">${p.desc}</div>
+          <div class="prod-footer">
+            ${p.price ? `<div class="prod-price"><small>السعر</small>${p.price}</div>` : '<div class="prod-price ask">السعر عند الطلب</div>'}
+            <a href="https://wa.me/${ADMIN_CFG.wa}?text=${encodeURIComponent('السلام عليكم، أريد الاستفسار عن: '+p.name)}" target="_blank" class="btn-ask">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              استفسار
+            </a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openLogin() { document.getElementById('login-modal').classList.add('open'); document.getElementById('lu').focus(); }
+  function closeLogin() { document.getElementById('login-modal').classList.remove('open'); document.getElementById('lerr').style.display='none'; }
+  document.getElementById('login-modal').addEventListener('click', function(e){ if(e.target===this) closeLogin(); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLogin(); });
+
+  function doLogin() {
+    const u = document.getElementById('lu').value.trim();
+    const p = document.getElementById('lp').value;
+    if (u===ADMIN_CFG.user && p===ADMIN_CFG.pass) {
+      closeLogin();
+      showView('admin-view');
+      renderAdminList();
+      toast('مرحباً بك 👋','ok');
+    } else {
+      document.getElementById('lerr').style.display='block';
+      document.getElementById('lp').value='';
+    }
+  }
+
+  function previewImg(inp) {
+    if (inp.files && inp.files[0]) {
+      const r = new FileReader();
+      r.onload = e => {
+        document.getElementById('prev-img').src = e.target.result;
+        document.getElementById('upload-prev').style.display = 'block';
+      };
+      r.readAsDataURL(inp.files[0]);
+    }
+  }
+
+  function addProd() {
+    const name  = document.getElementById('pname').value.trim();
+    const cat   = document.getElementById('pcat').value;
+    const surf  = document.getElementById('psurf').value;
+    const desc  = document.getElementById('pdesc').value.trim();
+    const price = document.getElementById('pprice').value.trim();
+    const inp   = document.getElementById('pimg');
+    if (!name) { toast('أدخل اسم المنتج','err'); return; }
+    if (!desc)  { toast('أدخل وصف المنتج','err'); return; }
+    const save = (img) => {
+      products.unshift({id:Date.now(), name, cat, surf, desc, price, img, date:new Date().toLocaleDateString('ar-SY')});
+      localStorage.setItem('allulu_prods', JSON.stringify(products));
+      clearForm();
+      renderAdminList();
+      toast('✓ تم الإضافة بنجاح','ok');
+    };
+    if (inp.files && inp.files[0]) {
+      const r = new FileReader(); r.onload = e => save(e.target.result); r.readAsDataURL(inp.files[0]);
+    } else save(null);
+  }
+
+  function clearForm() {
+    ['pname','pdesc','pprice'].forEach(id => document.getElementById(id).value='');
+    document.getElementById('pimg').value='';
+    document.getElementById('upload-prev').style.display='none';
+  }
+
+  function renderAdminList() {
+    const l = document.getElementById('admin-list');
+    document.getElementById('prod-count').textContent = products.length;
+    if (!products.length) {
+      l.innerHTML = '<div style="text-align:center;padding:50px 0;color:var(--text-muted);"><div style="font-size:2.2rem;margin-bottom:10px;">📦</div><p>لا توجد منتجات</p></div>';
+      return;
+    }
+    const cL={hospitality:'ضيافة',coffee:'قهوة'}, sL={glass:'زجاج',wood:'خشب',both:'زجاج وخشب'};
+    l.innerHTML = products.map(p => `
+      <div class="admin-prod-row">
+        <div class="admin-thumb">${p.img?`<img src="${p.img}" alt="${p.name}"/>`:'📷'}</div>
+        <div class="admin-info">
+          <strong>${p.name}</strong>
+          <span>${cL[p.cat]||p.cat} · ${sL[p.surf]||p.surf}</span>
+          ${p.price?`<span style="display:block;color:var(--sand);font-weight:700;font-size:.8rem">${p.price}</span>`:''}
+        </div>
+        <button class="btn-del" onclick="delProd(${p.id})">حذف</button>
+      </div>
+    `).join('');
+  }
+
+  function delProd(id) {
+    if (!confirm('هل تريد حذف هذا المنتج؟')) return;
+    products = products.filter(p=>p.id!==id);
+    localStorage.setItem('allulu_prods', JSON.stringify(products));
+    renderAdminList();
+    toast('تم الحذف','err');
+  }
+
+  function toast(msg, type='ok') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `show ${type}`;
+    setTimeout(()=>t.className='', 3200);
+  }
+
+  // Drag & drop
+  const uz = document.getElementById('upload-z');
+  uz.addEventListener('dragover', e=>{e.preventDefault();uz.style.borderColor='var(--blue)';});
+  uz.addEventListener('dragleave', ()=>uz.style.borderColor='');
+  uz.addEventListener('drop', e=>{
+    e.preventDefault();uz.style.borderColor='';
+    const f=e.dataTransfer.files[0];
+    if(f&&f.type.startsWith('image/')){
+      const dt=new DataTransfer();dt.items.add(f);
+      document.getElementById('pimg').files=dt.files;
+      previewImg(document.getElementById('pimg'));
+    }
+  });
+
+  // Scroll animation
+  const style=document.createElement('style');
+  style.textContent='@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}';
+  document.head.appendChild(style);
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';}
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.mat-card,.cat-card,.stat-cell').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(18px)';
+    el.style.transition='opacity .55s ease,transform .55s ease';
+    obs.observe(el);
+  });
+
+  renderProds();
+
+</script>
+<!-- IMAGE VIEW MODAL -->
+<div id="img-modal" class="img-modal" onclick="closeImgModal()">
+  <span class="img-close">✕</span>
+  <img class="img-content" id="img-modal-src">
+</div>
+
+<style>
+.img-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+}
+
+.img-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+}
+
+.img-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function openImgModal(src) {
+  document.getElementById("img-modal").style.display = "block";
+  document.getElementById("img-modal-src").src = src;
+}
+
+function closeImgModal() {
+  document.getElementById("img-modal").style.display = "none";
+}
+</script>
+</body>
+</html>
